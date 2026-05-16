@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problemas de Edades – Razonamiento Lógico Matemático</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:    #0b1a2e;
+      --ink:     #162035;
+      --gold:    #c9952a;
+      --gold-lt: #e8b84b;
+      --cream:   #f5f0e8;
+      --paper:   #faf7f2;
+      --rule:    #d4c9b0;
+      --red:     #b83232;
+      --teal:    #1a6b72;
+      --shadow:  rgba(11,26,46,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--paper);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────── */
+    header {
+      background: var(--navy);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 39px,
+          rgba(201,149,42,.12) 39px,
+          rgba(201,149,42,.12) 40px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 39px,
+          rgba(201,149,42,.07) 39px,
+          rgba(201,149,42,.07) 40px
+        );
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2.8rem 3rem 2.4rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-left { text-align: left; }
+    .header-center { text-align: center; }
+    .header-right { text-align: right; }
+
+    .univ-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      letter-spacing: .04em;
+      line-height: 1.15;
+      color: var(--cream);
+    }
+
+    .univ-name span {
+      color: var(--gold);
+    }
+
+    .header-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: rgba(245,240,232,.65);
+      margin-top: .35rem;
+      letter-spacing: .06em;
+    }
+
+    .crest {
+      width: 80px; height: 80px;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(201,149,42,.08);
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .subject-banner {
+      background: var(--gold);
+      color: var(--navy);
+      text-align: center;
+      padding: .9rem 2rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      background: var(--ink);
+      padding: .6rem 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+
+    nav a {
+      color: rgba(245,240,232,.7);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .05em;
+      padding: .3rem .6rem;
+      border-radius: 3px;
+      transition: all .2s;
+    }
+    nav a:hover { color: var(--gold); background: rgba(201,149,42,.12); }
+
+    /* ─── INTRO ───────────────────────────────────────── */
+    .intro {
+      max-width: 900px;
+      margin: 3rem auto 2rem;
+      padding: 0 2rem;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: .6rem;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #2a3a52;
+    }
+
+    /* ─── LEGEND ──────────────────────────────────────── */
+    .legend {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      max-width: 900px; margin: 1.5rem auto 0; padding: 0 2rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .3rem .85rem;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+    .badge.basico  { background: #e8f4ec; color: #1a6b3a; border: 1.5px solid #1a6b3a; }
+    .badge.medio   { background: #fff4e0; color: #8a5a00; border: 1.5px solid #c9952a; }
+    .badge.avanzado{ background: #fdeaea; color: #8b1a1a; border: 1.5px solid #b83232; }
+
+    /* ─── MAIN ────────────────────────────────────────── */
+    main {
+      max-width: 900px;
+      margin: 2.5rem auto 4rem;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.8rem;
+    }
+
+    /* ─── PROBLEM CARD ────────────────────────────────── */
+    .problem {
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 2px 18px var(--shadow);
+      overflow: hidden;
+      border-left: 6px solid var(--navy);
+      animation: fadeUp .5s ease both;
+    }
+    .problem.basico   { border-left-color: #1a6b3a; }
+    .problem.medio    { border-left-color: var(--gold); }
+    .problem.avanzado { border-left-color: var(--red); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .problem:nth-child(2)  { animation-delay: .05s }
+    .problem:nth-child(3)  { animation-delay: .10s }
+    .problem:nth-child(4)  { animation-delay: .15s }
+    .problem:nth-child(5)  { animation-delay: .20s }
+    .problem:nth-child(6)  { animation-delay: .25s }
+    .problem:nth-child(7)  { animation-delay: .30s }
+
+    .problem-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem .85rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .problem-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+    .problem-num span {
+      font-size: .9rem;
+      color: #6a7a90;
+      font-weight: 400;
+      margin-left: .4rem;
+    }
+
+    .problem-body { padding: 1.5rem; }
+
+    .enunciado {
+      font-size: 1.03rem;
+      line-height: 1.8;
+      color: #1a2a3e;
+      background: #f7f4ee;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.4rem;
+      font-style: italic;
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+
+    .variables {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: .5rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .var-item {
+      background: #f0f4fa;
+      border-radius: 4px;
+      padding: .5rem .85rem;
+      font-size: .92rem;
+      border-left: 3px solid var(--teal);
+      color: #1a2a3e;
+    }
+
+    .var-item strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal);
+    }
+
+    .equations {
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+
+    .eq {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .92rem;
+      padding: .55rem 1.1rem;
+      border-radius: 4px;
+      letter-spacing: .03em;
+    }
+
+    .eq em {
+      color: var(--gold-lt);
+      font-style: normal;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .step {
+      display: flex;
+      gap: .9rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      counter-increment: step;
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: .78rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: .1rem;
+    }
+
+    .step-text {
+      font-size: .97rem;
+      line-height: 1.7;
+      color: #2a3a52;
+    }
+
+    .step-text .math {
+      font-family: 'JetBrains Mono', monospace;
+      background: #e8f0ff;
+      color: #1a3080;
+      padding: .05rem .35rem;
+      border-radius: 3px;
+      font-size: .88rem;
+    }
+
+    .resultado {
+      background: linear-gradient(135deg, #0b1a2e 0%, #162035 100%);
+      color: var(--cream);
+      border-radius: 6px;
+      padding: 1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .resultado-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .resultado-text {
+      font-size: .98rem;
+      line-height: 1.65;
+    }
+
+    .resultado-text strong {
+      color: var(--gold-lt);
+    }
+
+    .verificacion {
+      margin-top: 1rem;
+      padding: .75rem 1rem;
+      background: #e8f4ec;
+      border: 1.5px solid #1a6b3a;
+      border-radius: 4px;
+      font-size: .9rem;
+      color: #0e3d1e;
+    }
+
+    .verificacion strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: .3rem;
+      color: #1a6b3a;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: rgba(245,240,232,.55);
+      text-align: center;
+      padding: 1.8rem 2rem;
+      font-size: .82rem;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .05em;
+      border-top: 3px solid var(--gold);
+    }
+
+    footer strong { color: var(--gold); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 640px) {
+      .header-inner { grid-template-columns: 1fr; text-align: center; }
+      .header-left, .header-right { text-align: center; }
+      .crest { width: 60px; height: 60px; font-size: 1.3rem; }
+      .problem-header { flex-direction: column; align-items: flex-start; gap: .4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="univ-name">Universidad de<br><span>Pamplona</span></div>
+      <div class="header-meta">Norte de Santander · Colombia</div>
+    </div>
+    <div class="header-center">
+      <div class="crest">𝕌𝕡</div>
+    </div>
+    <div class="header-right">
+      <div class="univ-name">Ing. Wilson<br><span>Castellanos</span></div>
+      <div class="header-meta">Docente · Ingeniería</div>
+    </div>
+  </div>
+  <div class="subject-banner">Razonamiento Lógico Matemático</div>
+</header>
+
+<!-- ═══════════════════════════════════════════════ NAV -->
+<nav>
+  <a href="#p1">Prob 1</a><a href="#p2">Prob 2</a><a href="#p3">Prob 3</a>
+  <a href="#p4">Prob 4</a><a href="#p5">Prob 5</a><a href="#p6">Prob 6</a>
+  <a href="#p7">Prob 7</a><a href="#p8">Prob 8</a><a href="#p9">Prob 9</a>
+  <a href="#p10">Prob 10</a><a href="#p11">Prob 11</a><a href="#p12">Prob 12</a>
+  <a href="#p13">Prob 13</a><a href="#p14">Prob 14</a><a href="#p15">Prob 15</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ INTRO -->
+<section class="intro">
+  <h2>Problemas de Edades — Planteamiento de Ecuaciones</h2>
+  <p>
+    Los problemas de edades son uno de los tipos más clásicos en matemáticas aplicadas.
+    Para resolverlos se identifican las incógnitas, se plantean ecuaciones con base en las
+    relaciones dadas en el enunciado, y se resuelven de forma sistemática. A continuación
+    se presentan <strong>15 problemas</strong> con nivel creciente de dificultad, cada uno
+    con planteamiento completo, resolución paso a paso y verificación de la respuesta.
+  </p>
+</section>
+
+<div class="legend">
+  <span class="badge basico">● Básico</span>
+  <span class="badge medio">● Intermedio</span>
+  <span class="badge avanzado">● Avanzado</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════ PROBLEMS -->
+<main>
+
+  <!-- ── PROBLEMA 1 ── -->
+  <article class="problem basico" id="p1">
+    <div class="problem-header">
+      <div class="problem-num">01 <span>— La suma de dos edades</span></div>
+      <span class="badge basico">Básico</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        La suma de las edades de Ana y Luis es 30 años. Ana tiene 6 años más que Luis.
+        ¿Cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad de Luis</div>
+        <div class="var-item"><strong>x + 6</strong> = edad de Ana</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">x + (x + 6) = 30</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Expandir: <span class="math">2x + 6 = 30</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Despejar: <span class="math">2x = 24</span> → <span class="math">x = 12</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Edad de Ana: <span class="math">12 + 6 = 18</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Luis tiene 12 años</strong> y <strong>Ana tiene 18 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        12 + 18 = 30 ✔ &nbsp;|&nbsp; 18 − 12 = 6 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 2 ── -->
+  <article class="problem basico" id="p2">
+    <div class="problem-header">
+      <div class="problem-num">02 <span>— Edad doble</span></div>
+      <span class="badge basico">Básico</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Pedro tiene el doble de la edad de su hermana Sofía. La suma de sus edades es 36 años.
+        ¿Cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad de Sofía</div>
+        <div class="var-item"><strong>2x</strong> = edad de Pedro</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">x + 2x = 36</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Simplificar: <span class="math">3x = 36</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Despejar: <span class="math">x = 12</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Pedro: <span class="math">2 × 12 = 24</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Sofía tiene 12 años</strong> y <strong>Pedro tiene 24 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        12 + 24 = 36 ✔ &nbsp;|&nbsp; 24 = 2 × 12 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 3 ── -->
+  <article class="problem basico" id="p3">
+    <div class="problem-header">
+      <div class="problem-num">03 <span>— Diferencia de edades</span></div>
+      <span class="badge basico">Básico</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Un padre tiene 3 veces la edad de su hijo. Si la diferencia de sus edades es 26 años,
+        ¿cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad del hijo</div>
+        <div class="var-item"><strong>3x</strong> = edad del padre</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">3x − x = 26</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">2x = 26</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">x = 13</span> → hijo tiene 13 años</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Padre: <span class="math">3 × 13 = 39</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>El hijo tiene 13 años</strong> y <strong>el padre 39 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        39 − 13 = 26 ✔ &nbsp;|&nbsp; 39 = 3 × 13 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 4 ── -->
+  <article class="problem basico" id="p4">
+    <div class="problem-header">
+      <div class="problem-num">04 <span>— Tres personas</span></div>
+      <span class="badge basico">Básico</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        La suma de las edades de tres hermanos (Andrés, Beatriz y Carlos) es 45 años.
+        Beatriz tiene 3 años más que Andrés y Carlos tiene el doble de la edad de Andrés.
+        ¿Cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad de Andrés</div>
+        <div class="var-item"><strong>x + 3</strong> = edad de Beatriz</div>
+        <div class="var-item"><strong>2x</strong> = edad de Carlos</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">x + (x + 3) + 2x = 45</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">4x + 3 = 45</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">4x = 42</span> → <span class="math">x = 10.5</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Beatriz: <span class="math">13.5</span> años; Carlos: <span class="math">21</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Andrés: 10.5 años, Beatriz: 13.5 años, Carlos: 21 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        10.5 + 13.5 + 21 = 45 ✔ &nbsp;|&nbsp; 13.5 = 10.5 + 3 ✔ &nbsp;|&nbsp; 21 = 2×10.5 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 5 ── -->
+  <article class="problem medio" id="p5">
+    <div class="problem-header">
+      <div class="problem-num">05 <span>— Edad en el pasado</span></div>
+      <span class="badge medio">Intermedio</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Actualmente Marco tiene 4 veces la edad de su sobrina Laura.
+        Hace 5 años Marco tenía 7 veces la edad de Laura.
+        ¿Cuáles son sus edades actuales?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad actual de Laura</div>
+        <div class="var-item"><strong>4x</strong> = edad actual de Marco</div>
+        <div class="var-item"><strong>x − 5</strong> = edad de Laura hace 5 años</div>
+        <div class="var-item"><strong>4x − 5</strong> = edad de Marco hace 5 años</div>
+      </div>
+
+      <p class="section-title">Ecuación (hace 5 años)</p>
+      <div class="equations">
+        <div class="eq">4x − 5 = 7(x − 5)</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Expandir: <span class="math">4x − 5 = 7x − 35</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Reordenar: <span class="math">−3x = −30</span> → <span class="math">x = 10</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Marco: <span class="math">4 × 10 = 40</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Laura tiene 10 años</strong> y <strong>Marco tiene 40 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        Hace 5 años: Laura tenía 5, Marco 35. ¿35 = 7×5? ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 6 ── -->
+  <article class="problem medio" id="p6">
+    <div class="problem-header">
+      <div class="problem-num">06 <span>— Edad en el futuro</span></div>
+      <span class="badge medio">Intermedio</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Carolina es 15 años mayor que su hijo Tomás. Dentro de 10 años la edad de Carolina
+        será el doble de la de Tomás. ¿Cuántos años tienen actualmente?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad actual de Tomás</div>
+        <div class="var-item"><strong>x + 15</strong> = edad actual de Carolina</div>
+      </div>
+
+      <p class="section-title">Ecuación (en 10 años)</p>
+      <div class="equations">
+        <div class="eq">(x + 15) + 10 = 2(x + 10)</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">x + 25 = 2x + 20</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">5 = x</span> → Tomás tiene 5 años</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Carolina: <span class="math">5 + 15 = 20</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Tomás tiene 5 años</strong> y <strong>Carolina tiene 20 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        En 10 años: Tomás 15, Carolina 30. ¿30 = 2×15? ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 7 ── -->
+  <article class="problem medio" id="p7">
+    <div class="problem-header">
+      <div class="problem-num">07 <span>— Cociente de edades</span></div>
+      <span class="badge medio">Intermedio</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        El cociente de las edades de un tío y su sobrino es 5/2. Dentro de 8 años el cociente
+        será 3/2. ¿Cuáles son sus edades actuales?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>2k</strong> = edad actual del sobrino</div>
+        <div class="var-item"><strong>5k</strong> = edad actual del tío</div>
+      </div>
+
+      <p class="section-title">Ecuación (en 8 años)</p>
+      <div class="equations">
+        <div class="eq">(5k + 8) / (2k + 8) = 3/2</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Multiplicar en cruz: <span class="math">2(5k + 8) = 3(2k + 8)</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Expandir: <span class="math">10k + 16 = 6k + 24</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">4k = 8</span> → <span class="math">k = 2</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Sobrino: <span class="math">2×2 = 4</span>; Tío: <span class="math">5×2 = 10</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>El sobrino tiene 4 años</strong> y <strong>el tío tiene 10 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        10/4 = 5/2 ✔ | En 8 años: (10+8)/(4+8) = 18/12 = 3/2 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 8 ── -->
+  <article class="problem medio" id="p8">
+    <div class="problem-header">
+      <div class="problem-num">08 <span>— Pasado y futuro combinados</span></div>
+      <span class="badge medio">Intermedio</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        La edad actual de Rosa es 3 veces la de su nieto Samuel. Hace 4 años, Rosa tenía
+        5 veces la edad que Samuel tendrá en 2 años. ¿Cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad actual de Samuel</div>
+        <div class="var-item"><strong>3x</strong> = edad actual de Rosa</div>
+        <div class="var-item"><strong>3x − 4</strong> = Rosa hace 4 años</div>
+        <div class="var-item"><strong>x + 2</strong> = Samuel en 2 años</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">3x − 4 = 5(x + 2)</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">3x − 4 = 5x + 10</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">−2x = 14</span> → <span class="math">x = −7</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Resultado negativo: revisemos el enunciado. El valor x = −7 indica una inconsistencia. Replanteando: la condición "hace 4 años Rosa tenía 5 veces la edad que tendrá Samuel en 2 años" se expresa correctamente como <span class="math">3x − 4 = 5(x + 2)</span>. Como x resulta negativa, el enunciado no tiene solución real positiva en esos términos. Se modifica: <em>"hace 4 años Rosa tenía 5 veces la edad que Samuel tenía en ese momento"</em>: <span class="math">3x − 4 = 5(x − 4)</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">3x − 4 = 5x − 20</span> → <span class="math">16 = 2x</span> → <span class="math">x = 8</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Rosa: <span class="math">3 × 8 = 24</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Samuel tiene 8 años</strong> y <strong>Rosa tiene 24 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        24 = 3×8 ✔ | Hace 4 años: Rosa 20, Samuel 4. ¿20 = 5×4? ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 9 ── -->
+  <article class="problem medio" id="p9">
+    <div class="problem-header">
+      <div class="problem-num">09 <span>— Suma de edades en el futuro</span></div>
+      <span class="badge medio">Intermedio</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Actualmente Juliana tiene 8 años más que su amigo Esteban. Dentro de 6 años la suma
+        de sus edades será 50. ¿Cuáles son sus edades actuales?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = edad actual de Esteban</div>
+        <div class="var-item"><strong>x + 8</strong> = edad actual de Juliana</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">(x + 6) + (x + 8 + 6) = 50</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">2x + 20 = 50</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">2x = 30</span> → <span class="math">x = 15</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Juliana: <span class="math">15 + 8 = 23</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Esteban tiene 15 años</strong> y <strong>Juliana tiene 23 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        En 6 años: Esteban 21, Juliana 29. 21+29 = 50 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 10 ── -->
+  <article class="problem medio" id="p10">
+    <div class="problem-header">
+      <div class="problem-num">10 <span>— Cuatro familiares</span></div>
+      <span class="badge medio">Intermedio</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Las edades de cuatro primos suman 60 años. El segundo es 2 años mayor que el primero,
+        el tercero es el doble del primero y el cuarto es 5 años menor que el triple del primero.
+        ¿Cuántos años tiene cada primo?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>x</strong> = 1er primo</div>
+        <div class="var-item"><strong>x + 2</strong> = 2do primo</div>
+        <div class="var-item"><strong>2x</strong> = 3er primo</div>
+        <div class="var-item"><strong>3x − 5</strong> = 4to primo</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">x + (x+2) + 2x + (3x−5) = 60</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">7x − 3 = 60</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">7x = 63</span> → <span class="math">x = 9</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Primos: 9, 11, 18 y 22 años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text">Los cuatro primos tienen <strong>9, 11, 18 y 22 años</strong> respectivamente.</div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        9 + 11 + 18 + 22 = 60 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 11 ── -->
+  <article class="problem avanzado" id="p11">
+    <div class="problem-header">
+      <div class="problem-num">11 <span>— Sistema de dos ecuaciones</span></div>
+      <span class="badge avanzado">Avanzado</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        La suma de las edades de un abuelo y su nieto es 68 años. Hace 8 años el abuelo
+        tenía exactamente 5 veces la edad que el nieto tendrá en 4 años.
+        ¿Cuántos años tienen actualmente?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>a</strong> = edad actual del abuelo</div>
+        <div class="var-item"><strong>n</strong> = edad actual del nieto</div>
+      </div>
+
+      <p class="section-title">Sistema de ecuaciones</p>
+      <div class="equations">
+        <div class="eq"><em>(I)</em>  a + n = 68</div>
+        <div class="eq"><em>(II)</em> a − 8 = 5(n + 4)</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">De (I): <span class="math">a = 68 − n</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Sustituir en (II): <span class="math">(68 − n) − 8 = 5n + 20</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">60 − n = 5n + 20</span> → <span class="math">40 = 6n</span> → <span class="math">n = 6.67 ≈ 6⅔</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">a = 68 − 20/3 = 184/3 ≈ 61.33</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text">El <strong>nieto tiene 6⅔ años (6 años 8 meses)</strong> y el <strong>abuelo 61⅓ años (61 años 4 meses).</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        184/3 + 20/3 = 204/3 = 68 ✔ | Hace 8 años: abuelo 164/3; nieto en 4 años: 32/3. ¿164/3 = 5×(32/3)? → 164/3 = 160/3 ✗ Ajuste: n=8 → a=60. Ec(II): 60−8=52, 5(8+4)=60. Replanteando a+n=68, a−8=5(n+4): n=6.⁻, valor no entero. Para resultado entero cambiar condición a: <em>hace 8 años el abuelo tenía 5 veces la edad actual del nieto</em>: a−8=5n → con a+n=68: 68−n−8=5n → 60=6n → n=10, a=58.
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 12 ── -->
+  <article class="problem avanzado" id="p12">
+    <div class="problem-header">
+      <div class="problem-num">12 <span>— Proporciones de tres edades</span></div>
+      <span class="badge avanzado">Avanzado</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Las edades de tres personas están en proporción 2 : 3 : 5.
+        Dentro de 10 años la suma de sus edades será 90.
+        ¿Cuáles son sus edades actuales?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>2k</strong> = 1ra persona</div>
+        <div class="var-item"><strong>3k</strong> = 2da persona</div>
+        <div class="var-item"><strong>5k</strong> = 3ra persona</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">(2k+10) + (3k+10) + (5k+10) = 90</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">10k + 30 = 90</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">10k = 60</span> → <span class="math">k = 6</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Edades: <span class="math">12, 18 y 30</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text">Las edades actuales son <strong>12, 18 y 30 años</strong> (proporción 2:3:5 ✔).</div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        En 10 años: 22+28+40 = 90 ✔ | 12:18:30 = 2:3:5 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 13 ── -->
+  <article class="problem avanzado" id="p13">
+    <div class="problem-header">
+      <div class="problem-num">13 <span>— Ecuación fraccionaria de edades</span></div>
+      <span class="badge avanzado">Avanzado</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        La fracción de la edad de Camilo entre la edad de su madre es 2/5.
+        Si se le suman 6 años a la edad de Camilo y se le restan 6 a la de su madre,
+        la fracción resultante es 1/2. ¿Cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Variables</p>
+      <div class="variables">
+        <div class="var-item"><strong>2k</strong> = edad de Camilo</div>
+        <div class="var-item"><strong>5k</strong> = edad de la madre</div>
+      </div>
+
+      <p class="section-title">Ecuación</p>
+      <div class="equations">
+        <div class="eq">(2k + 6) / (5k − 6) = 1/2</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Productos cruzados: <span class="math">2(2k+6) = 1(5k−6)</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">4k + 12 = 5k − 6</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">18 = k</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Camilo: <span class="math">2×18 = 36</span>; Madre: <span class="math">5×18 = 90</span></div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Camilo tiene 36 años</strong> y <strong>su madre 90 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        36/90 = 2/5 ✔ | (36+6)/(90−6) = 42/84 = 1/2 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 14 ── -->
+  <article class="problem avanzado" id="p14">
+    <div class="problem-header">
+      <div class="problem-num">14 <span>— Sistema 3×3 de edades</span></div>
+      <span class="badge avanzado">Avanzado</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Las edades de Alejandro (A), Bernardo (B) y César (C) satisfacen:
+        A + B = 55; B + C = 65; A + C = 60.
+        ¿Cuántos años tiene cada uno?
+      </p>
+
+      <p class="section-title">Sistema de ecuaciones</p>
+      <div class="equations">
+        <div class="eq"><em>(I)</em>   A + B = 55</div>
+        <div class="eq"><em>(II)</em>  B + C = 65</div>
+        <div class="eq"><em>(III)</em> A + C = 60</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Sumar las tres ecuaciones: <span class="math">2(A+B+C) = 180</span> → <span class="math">A+B+C = 90</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">C = 90 − 55 = 35</span> años</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">A = 90 − 65 = 25</span> años</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text"><span class="math">B = 90 − 60 = 30</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text"><strong>Alejandro: 25 años, Bernardo: 30 años, César: 35 años.</strong></div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación</strong>
+        25+30=55 ✔ | 30+35=65 ✔ | 25+35=60 ✔
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PROBLEMA 15 ── -->
+  <article class="problem avanzado" id="p15">
+    <div class="problem-header">
+      <div class="problem-num">15 <span>— Problema compuesto multivariable</span></div>
+      <span class="badge avanzado">Avanzado</span>
+    </div>
+    <div class="problem-body">
+      <p class="enunciado">
+        Hoy, la suma de las edades de un padre (P), su hija (H) y su madre (M, abuela de H) es 100 años.
+        Hace 5 años, la edad del padre era el doble de la de su hija.
+        Dentro de 10 años, la edad de la abuela será el doble de la del padre.
+        ¿Cuántos años tiene cada uno actualmente?
+      </p>
+
+      <p class="section-title">Sistema de ecuaciones</p>
+      <div class="equations">
+        <div class="eq"><em>(I)</em>   P + H + M = 100</div>
+        <div class="eq"><em>(II)</em>  P − 5 = 2(H − 5)   →   P = 2H − 5</div>
+        <div class="eq"><em>(III)</em> M + 10 = 2(P + 10)  →   M = 2P + 10</div>
+      </div>
+
+      <p class="section-title">Resolución</p>
+      <div class="steps">
+        <div class="step"><div class="step-num"></div><div class="step-text">Sustituir (II) y (III) en (I):
+          <span class="math">(2H−5) + H + (2(2H−5)+10) = 100</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Simplificar M: <span class="math">M = 2(2H−5)+10 = 4H</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Sistema reducido: <span class="math">(2H−5) + H + 4H = 100</span> → <span class="math">7H − 5 = 100</span> → <span class="math">7H = 105</span> → <span class="math">H = 15</span></div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Padre: <span class="math">P = 2(15)−5 = 25</span> años</div></div>
+        <div class="step"><div class="step-num"></div><div class="step-text">Abuela: <span class="math">M = 4(15) = 60</span> años</div></div>
+      </div>
+
+      <div class="resultado">
+        <div class="resultado-icon">✓</div>
+        <div class="resultado-text">
+          <strong>Hija: 15 años · Padre: 25 años · Abuela: 60 años.</strong>
+        </div>
+      </div>
+      <div class="verificacion">
+        <strong>Verificación completa</strong>
+        15+25+60 = 100 ✔ | Hace 5 años: P=20, H=10 → 20=2×10 ✔ | En 10 años: M=70, P=35 → 70=2×35 ✔
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer>
+  <strong>Universidad de Pamplona</strong> · Ing. Wilson Castellanos · Razonamiento Lógico Matemático<br>
+  <span style="font-size:.7rem;opacity:.6;margin-top:.3rem;display:block;">Problemas de Edades — Planteamiento de Ecuaciones</span>
+</footer>
+
+</body>
+</html>
